@@ -25,7 +25,8 @@ function say(text, isError = false) {
 async function loadSlots() {
   const day = $('day').value;
   const box = $('slots');
-  if (!day) return box.replaceChildren();
+  box.replaceChildren(); // never leave another day's times clickable
+  if (!day) return;
   const { data, error } = await db.rpc('get_free_slots', { p_day: day });
   if (day !== $('day').value) return; // the customer has picked another day since
   if (error) return say(error.message, true);
