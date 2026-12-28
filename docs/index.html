@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbershop booking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Barbershop</h1>
+      <p class="muted">Monday to Saturday, 09:00–18:00 (Sofia time)</p>
+    </header>
+
+    <p id="message" role="status" hidden></p>
+
+    <section id="auth" hidden>
+      <form id="login">
+        <h2>Log in</h2>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Log in</button>
+      </form>
+      <form id="signup">
+        <h2>New customer? Sign up</h2>
+        <label>Name <input name="name" autocomplete="name" maxlength="60" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" minlength="5" maxlength="20" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button>Create account</button>
+      </form>
+    </section>
+
+    <section id="app" hidden>
+      <div class="bar">
+        <span id="who"></span>
+        <button id="logout" class="secondary">Log out</button>
+      </div>
+
+      <h2>Book a time</h2>
+      <label>Day <input id="day" type="date"></label>
+      <div id="slots"></div>
+
+      <h2 id="list-title">Your bookings</h2>
+      <ul id="bookings"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
